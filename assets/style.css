@@ -1,0 +1,304 @@
+/* ============================================================
+   GenUI · Northwind — custom styling
+   This file is injected into the page by src/app.py (load_css()).
+   Edit anything here and refresh the browser to see changes.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --genui-primary: #4f46e5;
+  --genui-primary-soft: #eef2ff;
+  --genui-text: #1f2430;
+  --genui-muted: #6b7280;
+  --genui-border: #e5e7eb;
+  --genui-card: #ffffff;
+}
+
+/* ---- App-wide typography ---- */
+.stApp,
+.stApp h1, .stApp h2, .stApp h3, .stApp h4,
+.stApp p, .stApp li, .stApp label,
+.stApp input, .stApp textarea, .stApp select, .stApp button {
+  font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.stApp code, .stApp pre, .stApp [data-testid="stCodeBlock"] {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+/* ---- Page background ---- */
+[data-testid="stAppViewContainer"] {
+  background: linear-gradient(180deg, #f7f8fc 0%, #eef1f8 100%);
+}
+
+/* ---- Main content: centered, page-like column ---- */
+[data-testid="stMainBlockContainer"],
+[data-testid="stAppViewBlockContainer"] {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+  /* Fill the viewport so the sticky chat input below the panels always sits
+     at the bottom of the screen, even when the content is short. */
+  min-height: 100vh;
+}
+
+/* The panels + chat input live in a fragment. Make its wrapper chain a
+   full-height flex column so the chat input can be pushed to the bottom. */
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"],
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"],
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"] > [data-testid="stVerticalBlock"] {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] {
+  /* Fill the content area of the full-height column so the chat input
+     (pushed down with margin-top: auto) always sits at the bottom. */
+  min-height: calc(100vh - 3rem);
+}
+
+/* ---- Top header strip ---- */
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+/* ---- Page title ---- */
+h1 {
+  color: var(--genui-text);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Question heading (the current query) ---- */
+h3 {
+  color: var(--genui-primary) !important;
+  font-weight: 700;
+  border-bottom: 2px solid var(--genui-border);
+  padding-bottom: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+/* ---- Body copy ---- */
+.stMarkdown p,
+.stMarkdown li {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--genui-text);
+}
+
+/* ---- Markdown tables inside the answer ---- */
+.stMarkdown table {
+  border-collapse: collapse;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  margin: 0.5rem 0 1rem;
+}
+.stMarkdown th {
+  background: var(--genui-primary);
+  color: #ffffff;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+}
+.stMarkdown td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--genui-border);
+}
+.stMarkdown tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---- Single-item detail table (field | value, NO header row) ---- */
+.stMarkdown .genui-detail-table table {
+  margin: 0.25rem 0 1rem;
+  width: 100%;
+}
+.stMarkdown .genui-detail-table td.genui-field {
+  width: 40%;
+  font-weight: 600;
+  color: var(--genui-muted);
+  background: #f8f9fb;
+  border-right: 1px solid var(--genui-border);
+}
+.stMarkdown .genui-detail-table td.genui-value {
+  font-weight: 600;
+  color: var(--genui-text);
+}
+
+/* ---- Uniform list tables (shared by ALL multi-row results) ---- */
+[class*="st-key-genui-table"] {
+  border: 1px solid var(--genui-border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0.25rem 0 1rem;
+  background: var(--genui-card);
+}
+[class*="st-key-genui-table"] > [data-testid="stLayoutWrapper"] {
+  margin: 0;
+  border-bottom: 1px solid var(--genui-border);
+}
+[class*="st-key-genui-table"] > [data-testid="stLayoutWrapper"]:last-child {
+  border-bottom: none;
+}
+/* Condensed cells: tight padding + line spacing */
+[class*="st-key-genui-table"] [data-testid="stColumn"] {
+  padding: 3px 10px;
+}
+[class*="st-key-genui-table"] [data-testid="stColumn"] p {
+  margin: 0;
+  line-height: 1.3;
+}
+/* Header row (the first layout wrapper): primary background */
+[class*="st-key-genui-table"] > [data-testid="stLayoutWrapper"]:first-child [data-testid="stColumn"] {
+  background: var(--genui-primary);
+}
+/* Sortable header: header cells are buttons styled as header text */
+[class*="st-key-genui-table"] [class*="st-key-sort-"] {
+  display: flex;
+  align-items: center;
+}
+[class*="st-key-genui-table"] [class*="st-key-sort-"] button {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  text-decoration: none !important;
+}
+[class*="st-key-genui-table"] [class*="st-key-sort-"] button:hover {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+}
+/* The "Edit" row action: a plain text link (no icon/button chrome) */
+[class*="st-key-edit-list-"] {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+[class*="st-key-edit-list-"] button {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--genui-primary) !important;
+  font-weight: 600 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  text-decoration: none !important;
+}
+[class*="st-key-edit-list-"] button:hover {
+  color: var(--genui-primary) !important;
+  text-decoration: underline !important;
+}
+
+/* ---- Result cards (bordered containers around each panel) ---- */
+[class*="st-key-result-card"] {
+  background: var(--genui-card);
+  border: 1px solid var(--genui-border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* ---- Per-panel header buttons (✏️ edit / ✕ close), top-right corner ---- */
+[class*="st-key-edit-panel"],
+[class*="st-key-close-panel"] {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: 100%;
+}
+[class*="st-key-edit-panel"] button,
+[class*="st-key-close-panel"] button {
+  border-radius: 8px;
+  min-width: 38px;
+  padding: 4px 8px;
+  border: 1px solid var(--genui-border);
+  background: #ffffff;
+  color: var(--genui-muted);
+}
+[class*="st-key-close-panel"] button:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+[class*="st-key-edit-panel"] button:hover {
+  border-color: var(--genui-primary);
+  color: var(--genui-primary);
+  background: var(--genui-primary-soft);
+}
+
+/* ---- Sidebar ---- */
+[data-testid="stSidebar"] {
+  background: #ffffff;
+  border-right: 1px solid var(--genui-border);
+}
+
+/* ---- Buttons (example shortcuts, reset) ---- */
+[data-testid="stButton"] button {
+  border-radius: 12px;
+  border: 1px solid var(--genui-border);
+  background: #ffffff;
+  color: var(--genui-text);
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+[data-testid="stButton"] button:hover {
+  border-color: var(--genui-primary);
+  color: var(--genui-primary);
+  background: var(--genui-primary-soft);
+}
+
+/* ---- Right-docked chat panel (collapsible) ---- */
+[class*="st-key-chat-panel"] {
+  position: fixed;
+  top: 3.75rem;
+  right: 0;
+  bottom: 0;
+  width: 360px;
+  max-width: 92vw;
+  background: var(--genui-card);
+  border-left: 1px solid var(--genui-border);
+  padding: 1rem 0.75rem 0.5rem;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+}
+/* The wrapper that holds the history (direct flex child) must grow too. */
+[class*="st-key-chat-panel"] [data-testid="stLayoutWrapper"]:has([class*="st-key-chat-history"]) {
+  flex-grow: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* The conversation history scrolls inside the panel. */
+[class*="st-key-chat-panel"] [class*="st-key-chat-history"] {
+  flex-grow: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-bottom: 0.5rem;
+}
+[class*="st-key-chat_input"] {
+  margin-top: auto;
+}
+
+/* ---- Chat input ---- */
+[data-testid="stChatInput"] {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--genui-border);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+[data-testid="stChatInput"] textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* ---- Info / alert boxes ---- */
+[data-testid="stAlert"] {
+  border-radius: 12px;
+}
